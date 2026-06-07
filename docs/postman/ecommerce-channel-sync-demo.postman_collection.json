@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "eCommerce Channel Sync Demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8090/health"
+      }
+    },
+    {
+      "name": "Run Product Sync",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8090/api/sync/products"
+      }
+    },
+    {
+      "name": "List Products",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8090/api/products"
+      }
+    },
+    {
+      "name": "Sync History",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8090/api/sync-runs"
+      }
+    }
+  ]
+}

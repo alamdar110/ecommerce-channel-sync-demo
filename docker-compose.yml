@@ -1,0 +1,27 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    ports:
+      - "8090:8090"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    command: sh -lc "composer install && composer serve"
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: channel_sync
+      MYSQL_USER: sync_user
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3310:3306"
+    volumes:
+      - channel_sync_data:/var/lib/mysql
+
+volumes:
+  channel_sync_data:
